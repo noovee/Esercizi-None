@@ -1,0 +1,151 @@
+*{
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* il foglio diventa un "contenitore": così cqw e cqh si misurano sul foglio */
+#sheet {
+  container-type: size;
+}
+
+/* la griglia: 6 colonne, 5 righe (30 celle: lettere e numeri) */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  height: 100%;
+}
+
+.cell {
+  width: calc(100% / 20);
+  height: calc(100% / 28);
+  border-right: 0.5px solid #ffffff;
+  border-bottom: 0.5px solid #ffffff;
+}
+
+
+.s0 { animation: f1  3.2s steps(1) infinite; }
+.s1 { animation: f1  3.2s steps(1) infinite; }
+.s2 { animation: f2  3.2s steps(1) infinite; }
+.s3 { animation: f3  3.2s steps(1) infinite; }
+.s4 { animation: f4  3.2s steps(1) infinite; }
+.s5 { animation: f5  3.2s steps(1) infinite; }
+.s6 { animation: f6  3.2s steps(1) infinite; }
+.s7 { animation: f7  3.2s steps(1) infinite; }
+.s8 { animation: f8  3.2s steps(1) infinite; }
+.s9 { animation: f9  3.2s steps(1) infinite; }
+.s10 { animation: f10 3.2s steps(1) infinite; }
+.s11 { animation: f11 3.2s steps(1) infinite; }
+.s12 { animation: f12 3.2s steps(1) infinite; }
+.s13 { animation: f13 3.2s steps(1) infinite; }
+.s14 { animation: f14 3.2s steps(1) infinite; }
+.s15 { animation: f15 3.2s steps(1) infinite; }
+
+@keyframes f1  { 0%, 100% { background-color: #fff; } 3%  { background-color: #000; } 97% { background-color: #fff; } }
+@keyframes f2  { 0%, 100% { background-color: #fff; } 6%  { background-color: #000; } 94% { background-color: #fff; } }
+@keyframes f3  { 0%, 100% { background-color: #fff; } 9%  { background-color: #000; } 91% { background-color: #fff; } }
+@keyframes f4  { 0%, 100% { background-color: #fff; } 12% { background-color: #000; } 88% { background-color: #fff; } }
+@keyframes f5  { 0%, 100% { background-color: #fff; } 15% { background-color: #000; } 85% { background-color: #fff; } }
+@keyframes f6  { 0%, 100% { background-color: #fff; } 18% { background-color: #000; } 82% { background-color: #fff; } }
+@keyframes f7  { 0%, 100% { background-color: #fff; } 21% { background-color: #000; } 79% { background-color: #fff; } }
+@keyframes f8  { 0%, 100% { background-color: #fff; } 24% { background-color: #000; } 76% { background-color: #fff; } }
+@keyframes f9  { 0%, 100% { background-color: #fff; } 27% { background-color: #000; } 73% { background-color: #fff; } }
+@keyframes f10 { 0%, 100% { background-color: #fff; } 30% { background-color: #000; } 70% { background-color: #fff; } }
+@keyframes f11 { 0%, 100% { background-color: #fff; } 33% { background-color: #000; } 67% { background-color: #fff; } }
+@keyframes f12 { 0%, 100% { background-color: #fff; } 36% { background-color: #000; } 64% { background-color: #fff; } }
+@keyframes f13 { 0%, 100% { background-color: #fff; } 39% { background-color: #000; } 61% { background-color: #fff; } }
+@keyframes f14 { 0%, 100% { background-color: #fff; } 42% { background-color: #000; } 58% { background-color: #fff; } }
+@keyframes f15 { 0%, 100% { background-color: #fff; } 45% { background-color: #000; } 55% { background-color: #fff; } }
+.crop {
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
+}
+
+.tl {
+	left: 0;
+	top: -18px;
+	border-right: 0.5px solid #ffffff;
+	border-bottom: 0.5px solid #ffffff;
+	transform: translateX(-100%);
+}
+
+.tr {
+	right: 0;
+	top: -18px;
+	border-left: 0.5px solid #ffffff;
+	border-bottom: 0.5px solid #ffffff;
+	transform: translateX(100%);
+}
+
+.bl {
+	left: 0;
+	bottom: -18px;
+	border-right: 0.5px solid #ffffff;
+	border-top: 0.5px solid #ffffff;
+	transform: translateX(-100%);
+}
+
+.br {
+	right: 0;
+	bottom: -18px;
+	border-left: 0.5px solid #ffffff;
+	border-top: 0.5px solid #ffffff;
+	transform: translateX(100%);
+}
