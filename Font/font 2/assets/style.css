@@ -1,0 +1,229 @@
+/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  position: relative;
+  overflow: hidden;
+}
+
+.band {
+	position: absolute;
+	left: 0;
+	top: 40%;
+	width: 100%;
+	height: 20%;
+	background: #ffffff;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: inset 0 1px 0 #ffffff00, 0 1px 0 #ffffff;
+}
+
+.word {
+	color: #000000;
+	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-size: 13vh;
+	line-height: 1;
+	font-variation-settings: "wght" 400, "wdth" 100, "ital" 0;
+}
+
+.band-5 {
+  animation: moveBand5 8s ease-in-out infinite;
+}
+
+@keyframes moveBand5 {
+  0%        { top: 50%; height: 0%; }
+  5%, 78%   { top: 40%; height: 0%; }
+  94%, 95%  { top: 50%; height: 20%; }
+  97%, 100% { top: 50%; height: 0%; }
+}
+
+.band-4 {
+  animation: moveBand4 8s ease-in-out infinite;
+}
+
+.band-4 .word {
+  animation: morphItalic 8s ease-in-out infinite;
+}
+
+@keyframes moveBand4 {
+  0%        { top: 50%; height: 0%; }
+  5%, 55%  { top: 40%; height: 20%; }
+  61%, 78%  { top: 20%;  height: 20%; }
+  94%, 95% { top: 50%; height: 20%; }
+  97%, 100% { top: 50%; height: 0%; }
+}
+
+@keyframes morphItalic {
+  0%, 49%   { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
+  53%, 90%  { font-variation-settings: "wght" 100, "wdth" 100, "ital" 1; }
+  94%, 100% { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
+}
+
+.band-3 {
+  animation: moveBand3 8s ease-in-out infinite;
+}
+
+.band-3 .word {
+  animation: morphCond 8s ease-in-out infinite;
+}
+
+@keyframes moveBand3 {
+  0%        { top: 50%; height: 0%; }
+  5%, 43%  { top: 40%; height: 20%; }
+  49%, 78%  { top: 60%;  height: 20%; }
+  94%, 95% { top: 50%; height: 20%; }
+  97%, 100% { top: 50%; height: 0%; }
+}
+
+@keyframes morphCond {
+  0%, 36%   { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
+  40%, 90%  { font-variation-settings: "wght" 900, "wdth" 62, "ital" 0; }
+  94%, 100% { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
+}
+
+
+.band-2 {
+  animation: moveBand2 8s ease-in-out infinite;
+}
+
+.band-2 .word {
+  animation: morphThin 8s ease-in-out infinite;
+}
+
+@keyframes moveBand2 {
+  0%        { top: 50%; height: 0%; }
+  5%, 25%  { top: 40%; height: 20%; }
+  33%, 78%  { top: 0%;  height: 20%; }
+  94%, 95% { top: 50%; height: 20%; }
+  97%, 100% { top: 50%; height: 0%; }
+}
+
+@keyframes morphThin {
+  0%, 18%   { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
+  21%, 78%  { font-variation-settings: "wght" 100, "wdth" 100, "ital" 0; }
+  94%, 100% { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
+}
+
+.band-1 {
+  animation: moveBand1 8s ease-in-out infinite;
+}
+
+.band-1 .word {
+  animation: morphBold 8s ease-in-out infinite;
+}
+
+@keyframes moveBand1 {
+  0%        { top: 50%; height: 0%; }
+  5%, 10%   { top: 40%; height: 20%; }
+  18%, 78%  { top: 80%; height: 20%; }
+  95%, 97% { top: 50%; height: 20%; }
+  97%, 100% { top: 50%; height: 0%; }
+}
+
+@keyframes morphBold {
+  0%, 5%    { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
+  10%, 98%  { font-variation-settings: "wght" 900, "wdth" 100, "ital" 0; }
+  99%, 100% { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
+}
+
+.crop {
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
+}
+
+.tl {
+	left: 0;
+	top: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+}
+
+.tr {
+	right: 0;
+	top: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(100%);
+}
+
+.bl {
+	left: 0;
+	bottom: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+}
+
+.br {
+	right: 0;
+	bottom: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(100%);
+}
