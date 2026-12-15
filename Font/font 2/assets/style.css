@@ -68,38 +68,40 @@ body {
 }
 
 .band {
-	position: absolute;
-	left: 0;
-	top: 40%;
-	width: 100%;
-	height: 20%;
-	background: #ffffff;
-	overflow: hidden;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	box-shadow: inset 0 1px 0 #ffffff00, 0 1px 0 #ffffff;
+  position: absolute;
+  left: 0;
+  top: 40%;
+  width: 100%;
+  height: 20%;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 0 #ffffff;
+  transform-origin: center center;
 }
 
 .word {
-	color: #000000;
-	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
-	font-size: 13vh;
-	line-height: 1;
-	font-variation-settings: "wght" 400, "wdth" 100, "ital" 0;
+  color: #000000;
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13vh;
+  line-height: 1;
+  font-variation-settings: "wght" 400, "wdth" 100, "ital" 0;
 }
 
+/* FASCIA 5: Regular centrale (non si sposta mai, si apre e si chiude sul posto) */
 .band-5 {
   animation: moveBand5 8s ease-in-out infinite;
 }
 
 @keyframes moveBand5 {
-  0%        { top: 50%; height: 0%; }
-  5%, 78%   { top: 40%; height: 0%; }
-  94%, 95%  { top: 50%; height: 20%; }
-  97%, 100% { top: 50%; height: 0%; }
+  0%        { top: 40%; transform: scaleY(0); }
+  5%, 86%   { top: 40%; transform: scaleY(1); }
+  92%, 100% { top: 40%; transform: scaleY(0); }
 }
 
+/* FASCIA 4: Thin Italic (sale a 20%, poi torna a 40% e si chiude al centro) */
 .band-4 {
   animation: moveBand4 8s ease-in-out infinite;
 }
@@ -109,19 +111,20 @@ body {
 }
 
 @keyframes moveBand4 {
-  0%        { top: 50%; height: 0%; }
-  5%, 55%  { top: 40%; height: 20%; }
-  61%, 78%  { top: 20%;  height: 20%; }
-  94%, 95% { top: 50%; height: 20%; }
-  97%, 100% { top: 50%; height: 0%; }
+  0%        { top: 40%; transform: scaleY(0); }
+  5%, 55%   { top: 40%; transform: scaleY(1); }
+  61%, 78%  { top: 20%; transform: scaleY(1); }
+  86%       { top: 40%; transform: scaleY(1); }
+  92%, 100% { top: 40%; transform: scaleY(0); }
 }
 
 @keyframes morphItalic {
   0%, 49%   { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
-  53%, 90%  { font-variation-settings: "wght" 100, "wdth" 100, "ital" 1; }
-  94%, 100% { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
+  53%, 86%  { font-variation-settings: "wght" 100, "wdth" 100, "ital" 1; }
+  92%, 100% { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
 }
 
+/* FASCIA 3: Bold Condensed (scende a 60%, poi torna a 40% e si chiude al centro) */
 .band-3 {
   animation: moveBand3 8s ease-in-out infinite;
 }
@@ -131,20 +134,20 @@ body {
 }
 
 @keyframes moveBand3 {
-  0%        { top: 50%; height: 0%; }
-  5%, 43%  { top: 40%; height: 20%; }
-  49%, 78%  { top: 60%;  height: 20%; }
-  94%, 95% { top: 50%; height: 20%; }
-  97%, 100% { top: 50%; height: 0%; }
+  0%        { top: 40%; transform: scaleY(0); }
+  5%, 43%   { top: 40%; transform: scaleY(1); }
+  49%, 78%  { top: 60%; transform: scaleY(1); }
+  86%       { top: 40%; transform: scaleY(1); }
+  92%, 100% { top: 40%; transform: scaleY(0); }
 }
 
 @keyframes morphCond {
   0%, 36%   { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
-  40%, 90%  { font-variation-settings: "wght" 900, "wdth" 62, "ital" 0; }
-  94%, 100% { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
+  40%, 86%  { font-variation-settings: "wght" 900, "wdth" 62,  "ital" 0; }
+  92%, 100% { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
 }
 
-
+/* FASCIA 2: Thin (sale a 0%, poi torna a 40% e si chiude al centro) */
 .band-2 {
   animation: moveBand2 8s ease-in-out infinite;
 }
@@ -154,19 +157,20 @@ body {
 }
 
 @keyframes moveBand2 {
-  0%        { top: 50%; height: 0%; }
-  5%, 25%  { top: 40%; height: 20%; }
-  33%, 78%  { top: 0%;  height: 20%; }
-  94%, 95% { top: 50%; height: 20%; }
-  97%, 100% { top: 50%; height: 0%; }
+  0%        { top: 40%; transform: scaleY(0); }
+  5%, 25%   { top: 40%; transform: scaleY(1); }
+  33%, 78%  { top: 0%;  transform: scaleY(1); }
+  86%       { top: 40%; transform: scaleY(1); }
+  92%, 100% { top: 40%; transform: scaleY(0); }
 }
 
 @keyframes morphThin {
   0%, 18%   { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
-  21%, 78%  { font-variation-settings: "wght" 100, "wdth" 100, "ital" 0; }
-  94%, 100% { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
+  21%, 86%  { font-variation-settings: "wght" 100, "wdth" 100, "ital" 0; }
+  92%, 100% { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
 }
 
+/* FASCIA 1: Bold (scende a 80%, poi torna a 40% e si chiude al centro) */
 .band-1 {
   animation: moveBand1 8s ease-in-out infinite;
 }
@@ -176,17 +180,17 @@ body {
 }
 
 @keyframes moveBand1 {
-  0%        { top: 50%; height: 0%; }
-  5%, 10%   { top: 40%; height: 20%; }
-  18%, 78%  { top: 80%; height: 20%; }
-  95%, 97% { top: 50%; height: 20%; }
-  97%, 100% { top: 50%; height: 0%; }
+  0%        { top: 40%; transform: scaleY(0); }
+  5%, 10%   { top: 40%; transform: scaleY(1); }
+  18%, 78%  { top: 80%; transform: scaleY(1); }
+  86%       { top: 40%; transform: scaleY(1); }
+  92%, 100% { top: 40%; transform: scaleY(0); }
 }
 
 @keyframes morphBold {
   0%, 5%    { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
-  10%, 98%  { font-variation-settings: "wght" 900, "wdth" 100, "ital" 0; }
-  99%, 100% { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
+  10%, 80%  { font-variation-settings: "wght" 900, "wdth" 100, "ital" 0; }
+  90%, 100% { font-variation-settings: "wght" 400, "wdth" 100, "ital" 0; }
 }
 
 .crop {
