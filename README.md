@@ -46,6 +46,10 @@ Un'interazione a due mani basata sulla separazione tra segni numerici e alfabeti
 DEVICE 2
 
 DEVICE 3
+Butterfly.
+
+Una composizione simmetrica ispirata alla struttura di una farfalla, che mantiene la distinzione tra segni numerici e alfabetici attraverso una risposta sonora differenziata: con l'aumentare del volume, le lettere UNICA si dilatano simultaneamente in peso, larghezza e scala da Thin Condensed a Bold Regular, mentre i due 7 al centro si espandono verso l'esterno.
+
 
 DEVICE 4
 
