@@ -96,7 +96,6 @@ body {
   font-variation-settings: "ital" 0, "wdth" 62, "wght" 100;
 }
 
-/* I due 7 al centro: larghi 2 colonne su 14 (14.28%) e alti 1 riga su 20 (5%) */
 .sevens-layer {
   position: absolute;
   inset: 0;
