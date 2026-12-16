@@ -1,0 +1,219 @@
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+/* =========================================================
+   GRIGLIA MODULARE ASIMMETRICA (12 COLONNE x 12 RIGHE)
+   ========================================================= */
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(12, minmax(0, 1fr));
+  border-top: 1px solid #2b2b2b;
+  border-left: 1px solid #2b2b2b;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px;
+  border-right: 1px solid #2b2b2b;
+  border-bottom: 1px solid #2b2b2b;
+  color: #ffffff;
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-variation-settings: "ital" 0, "wdth" 0, "wght" 200;
+  line-height: 0.95;
+  overflow: hidden;
+  pointer-events: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Prima riga: UNICA77 (7 colonne) + cella vuota (5 colonne) */
+.c1  { grid-column: span 7;  grid-row: span 3; font-size: 5.2vh; }
+.c2  { grid-column: span 5;  grid-row: span 3; }
+
+/* Seconda riga: cella vuota (5 colonne) + settesette (7 colonne) */
+.c8  { grid-column: span 5;  grid-row: span 3; }
+.c9  { grid-column: span 7;  grid-row: span 3; font-size: 5.2vh; }
+
+/* Banda centrale unica (4 righe su tutte e 12 le colonne) */
+.band {
+  grid-column: span 12;
+  grid-row: span 4;
+  font-size: 4.3vh;
+  line-height: 1.02;
+  padding: 10px 14px;
+  letter-spacing: -0.02em;
+}
+
+/* riga im basso */  
+.c10 { grid-column: span 5;  grid-row: span 2; font-size: 2.2vh; }
+.c11 { grid-column: span 7;  grid-row: span 2; font-size: 2.2vh; letter-spacing: 0.03em; }
+
+/* prima riga  */
+.c1  { grid-column: span 7;  grid-row: span 3; font-size: 5.2vh; }
+.c2  { grid-column: span 5;  grid-row: span 3; }
+
+/* seconda riga */
+.c8  { grid-column: span 5;  grid-row: span 3; }
+.c9  { grid-column: span 7;  grid-row: span 3; font-size: 5.2vh; }
+
+/* banda centrale unica*/
+.band {
+  grid-column: span 12;
+  grid-row: span 4;
+  font-size: 4.3vh;
+  line-height: 1.02;
+  padding: 10px 14px;
+  letter-spacing: -0.02em;
+}
+
+
+
+/* Celle vuote (.c2 e .c8): partono nere */
+.cell:empty {
+  background: #000000;
+}
+
+/* mignolo siistro inverte tutto */
+#sheet.inverted {
+  background: #ffffff;
+  border-color: #d4d4d4;
+}
+
+#sheet.inverted .cell {
+  color: #000000;
+  border-color: #d4d4d4;
+}
+
+/* celle vuote diventano bianche quando si inverte */
+#sheet.inverted .cell:empty {
+  background: #ffffff;
+}
+
+
+#cam {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 240px;
+  transform: scaleX(-1);
+}
+
+#cam video,
+#cam canvas {
+  display: block;
+  width: 100%;
+}
+
+#cam canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+}
+
+/* Segni di taglio */
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}

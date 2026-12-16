@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>AI / 3: Typographic Grid</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <header id="info">
+      <p class="title">AI / 3 </p>
+      <p class="title">Static-grid, dinamic typeface</p>
+      <p>Name Surname, Name Surname</p>
+      <p>Dec 10, 2026</p>
+    </header>
+
+    <div class="stage">
+      <div class="frame">
+        <span class="crop tl"></span>
+        <span class="crop tr"></span>
+        <span class="crop bl"></span>
+        <span class="crop br"></span>
+
+        <div id="sheet">
+          <div class="cell c1">UNICA77</div>
+          <div class="cell c2"></div>
+
+          <div class="cell c8"></div>
+          <div class="cell c9">settesette</div>
+            
+            
+          <div class="cell band">The quick brown fox jumps over the lazy dog</div>
+
+          
+          <div class="cell c10" id="weightValue">WEIGHT: -</div>
+          <div class="cell c11" id="letterValue">TRACKING: -</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cam">
+      <video id="webcam" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.11.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.11.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.11.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.1"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
